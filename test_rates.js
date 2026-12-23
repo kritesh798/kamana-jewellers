@@ -17,14 +17,14 @@ const response=data=>async()=>({ok:true,json:async()=>data});
 
 try{
  const latest=latestPublishedRates(records,now);
- assert.equal(latest.goldAmount,283500);
+ assert.equal(latest.goldAmount,284000);
  assert.equal(latest.silverAmount,3930);
  assert.equal(latest.updatedAt.toISOString(),'2026-10-29T04:48:34.614Z');
 
  setS('rates',{unit:'tola',currency:'NPR',hallmark_gold:280000,tejabi_gold:null,silver:3900,updated_at:'2026-10-28T04:50:23.062Z',updated_bs:''});
  assert.equal(await refreshDailyRates(response(records),now),true);
  let rates=JSON.parse(getS('rates'));
- assert.equal(rates.hallmark_gold,283500);
+ assert.equal(rates.hallmark_gold,284000);
  assert.equal(rates.silver,3930);
  assert.equal(rates.updated_at,'2026-10-29T04:48:34.614Z');
 

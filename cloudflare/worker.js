@@ -216,9 +216,9 @@ async function refreshRates(env){
 
 async function getRates(env){
  let rates=JSON.parse(await setting(env,'rates')||'{}');
- const attempted=Number(await setting(env,'rate-sync-attempt')||0);
+ const attempted=Number(await setting(env,'rate-sync-attempt-pokhara')||0);
  if(!attempted||Date.now()-attempted>=RATE_SYNC_INTERVAL){
-  await saveSetting(env,'rate-sync-attempt',Date.now());
+  await saveSetting(env,'rate-sync-attempt-pokhara',Date.now());
   if(await refreshRates(env))rates=JSON.parse(await setting(env,'rates'))
  }
  return rates
@@ -371,5 +371,5 @@ export default{
    return securityHeaders(json({error:e.status?e.message:'Server error'},e.status||500),true)
   }
  },
- scheduled(controller,env,ctx){ctx.waitUntil((async()=>{await saveSetting(env,'rate-sync-attempt',Date.now());await refreshRates(env)})())}
+ scheduled(controller,env,ctx){ctx.waitUntil((async()=>{await saveSetting(env,'rate-sync-attempt-pokhara',Date.now());await refreshRates(env)})())}
 };

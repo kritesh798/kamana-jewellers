@@ -37,7 +37,7 @@ if(R.tejabi_gold!=null)rows.push(['Tejabi gold',R.tejabi_gold]);rows.push(['Silv
 $('#rates').innerHTML=rows.map(r=>`<div><dt>${r[0]}, per ${R.unit||'tola'}</dt><dd>${f(r[1])}</dd></div>`).join('');
 let t='',old=true;if(R.updated_at){const d=new Date(R.updated_at);old=dateKey(d)!==dateKey(new Date());
 t='Updated '+(dateKey(d)===dateKey(new Date())?'today':dateKey(d)===dateKey(new Date(Date.now()-864e5))?'yesterday':d.toLocaleDateString('en-GB',{dateStyle:'medium',timeZone:'Asia/Kathmandu'}))}
-$('#rateNote').innerHTML=(t?t+'. ':'')+'Rates are indicative. Hallmark gold is refreshed daily from the <a href="https://fenegosida.org/" target="_blank" rel="noopener noreferrer">Federation of Nepal Gold and Silver Dealers’ Association</a>.'+(old?' <span class="warn">This rate may be out of date. Call to confirm.</span>':' Call to confirm before you visit.');
+$('#rateNote').innerHTML=(t?t+'. ':'')+'Rates are indicative. Hallmark gold is our Pokhara rate, based on the daily rate from the <a href="https://fenegosida.org/" target="_blank" rel="noopener noreferrer">Federation of Nepal Gold and Silver Dealers’ Association</a>.'+(old?' <span class="warn">This rate may be out of date. Call to confirm.</span>':' Call to confirm before you visit.');
 if(R.hallmark_gold!=null)$('#heroRate').innerHTML=`Hallmark gold per tola: <b>${f(R.hallmark_gold)}</b>${t?' · '+t.replace(/\(.*\)/,''):''}`}
 function coll(C,S){const g=$('#grid'),fl=$('#filters'),cats=[{id:'all',label:'All'},...C.categories];let cur='all',term='';
 const ph=i=>`<span class="pic" style="display:grid;place-items:center;text-align:center;padding:12px">Photo placeholder (TODO)</span>`;

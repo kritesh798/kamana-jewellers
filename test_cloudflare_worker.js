@@ -74,7 +74,7 @@ try{
  const rates=await send('GET','/api/rates');
  assert.equal(rates.status,200);
  const ratesData=await rates.json();
- assert.equal(ratesData.hallmark_gold,283500);
+ assert.equal(ratesData.hallmark_gold,284000);
  assert.equal(ratesData.silver,3930);
  assert.equal(new Date(ratesData.updated_at).toISOString(),today.toISOString());
 
